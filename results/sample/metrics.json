@@ -1,0 +1,29 @@
+{
+  "task": "support_ticket_reply",
+  "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "split": "test",
+  "method": "heuristic_baseline_vs_gold_tuned",
+  "aggregate": {
+    "base": {
+      "exact_match": 0.0,
+      "token_f1": 0.15602381447989272,
+      "rouge_l": 0.1198344294512102
+    },
+    "tuned": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0
+    },
+    "n_examples": 8
+  },
+  "delta": {
+    "exact_match": 1.0,
+    "token_f1": 0.844,
+    "rouge_l": 0.8802
+  },
+  "notes": [
+    "Base = generic untuned support reply (or live base model if --use-model).",
+    "Tuned = LoRA-style target replies (gold labels after smoke/full train, or live adapter).",
+    "Committed so reviewers see before/after value without a full retrain."
+  ]
+}

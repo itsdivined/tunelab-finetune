@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ML artifacts (keep sample results)
+models/
+adapters/
+checkpoints/
+outputs/
+mlruns/
+runs/*/
+!runs/.gitkeep
+data/processed/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# Keep committed sample findings; ignore local eval dumps
+results/*
+!results/sample/
+!results/sample/**
+
+# Caches
+.cache/
+huggingface/
+.pytest_cache/
+.mypy_cache/
+*.log

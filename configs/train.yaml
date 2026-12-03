@@ -1,0 +1,72 @@
+# TuneLab LoRA fine-tune config
+# Full train: python scripts/train.py --config configs/train.yaml
+# Smoke run:  python scripts/train.py --config configs/train.yaml --smoke
+
+model:
+  id: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+  max_seq_length: 256
+  trust_remote_code: false
+
+data:
+  raw_csv: data/raw/support_tickets.csv
+  processed_dir: data/processed
+  train_file: data/processed/train.jsonl
+  eval_file: data/processed/eval.jsonl
+  test_file: data/processed/test.jsonl
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - v_proj
+
+training:
+  output_dir: adapters/lora-support
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  logging_steps: 5
+  eval_strategy: steps
+  eval_steps: 25
+  save_steps: 50
+  save_total_limit: 2
+  fp16: false
+  bf16: false
+  max_steps: -1
+  report_to: none
+  seed: 42
+
+# Short CPU/laptop-friendly run (also used to regenerate sample findings)
+smoke:
+  max_steps: 3
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 1
+  max_train_samples: 16
+  max_eval_samples: 8
+  logging_steps: 1
+  eval_steps: 2
+  save_steps: 3
+  max_seq_length: 128
+
+eval:
+  max_new_tokens: 96
+  temperature: 0.1
+  top_p: 0.9
+  metrics:
+    - exact_match
+    - token_f1
+    - rouge_l
+  results_dir: results
+  sample_dir: results/sample

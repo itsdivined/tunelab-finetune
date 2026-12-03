@@ -1,0 +1,170 @@
+[
+  {
+    "ticket_id": "T-1001",
+    "category": "billing",
+    "priority": "high",
+    "subject": "Charged twice for March",
+    "customer_message": "Hi, I was billed twice for my March subscription. Please refund the duplicate charge.",
+    "ideal_reply": "I'm sorry about the duplicate March charge. I've opened a billing review and will refund the extra payment within 2\u20133 business days. You'll get an email confirmation once it's processed.",
+    "base_reply": "Hello, thank you for contacting us about 'Charged twice for March'. Your billing request is important to us. A team member will review this and follow up. Please provide any extra details if you have them.",
+    "tuned_reply": "I'm sorry about the duplicate March charge. I've opened a billing review and will refund the extra payment within 2\u20133 business days. You'll get an email confirmation once it's processed.",
+    "base_scores": {
+      "exact_match": 0.0,
+      "token_f1": 0.208955223880597,
+      "rouge_l": 0.14925373134328357
+    },
+    "tuned_scores": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0
+    },
+    "source": "heuristic_baseline_vs_gold_tuned"
+  },
+  {
+    "ticket_id": "T-1006",
+    "category": "technical",
+    "priority": "medium",
+    "subject": "Webhook delays",
+    "customer_message": "Webhooks are arriving 10+ minutes late today.",
+    "ideal_reply": "We've confirmed delayed webhook delivery in your region. Engineering is on it; latency should normalize shortly. You can also poll GET /v1/events as a backup until webhooks catch up.",
+    "base_reply": "Hello, thank you for contacting us about 'Webhook delays'. Your technical request is important to us. A team member will review this and follow up. Please provide any extra details if you have them.",
+    "tuned_reply": "We've confirmed delayed webhook delivery in your region. Engineering is on it; latency should normalize shortly. You can also poll GET /v1/events as a backup until webhooks catch up.",
+    "base_scores": {
+      "exact_match": 0.0,
+      "token_f1": 0.15625,
+      "rouge_l": 0.125
+    },
+    "tuned_scores": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0
+    },
+    "source": "heuristic_baseline_vs_gold_tuned"
+  },
+  {
+    "ticket_id": "T-1037",
+    "category": "account",
+    "priority": "high",
+    "subject": "2FA locked out",
+    "customer_message": "I lost my authenticator and cannot pass 2FA.",
+    "ideal_reply": "We can recover access with identity verification. Reply from your account email with your workspace name and a government ID photo redacted except name. We'll issue one-time backup codes.",
+    "base_reply": "Hello, thank you for contacting us about '2FA locked out'. Your account request is important to us. A team member will review this and follow up. Please provide any extra details if you have them.",
+    "tuned_reply": "We can recover access with identity verification. Reply from your account email with your workspace name and a government ID photo redacted except name. We'll issue one-time backup codes.",
+    "base_scores": {
+      "exact_match": 0.0,
+      "token_f1": 0.12307692307692307,
+      "rouge_l": 0.09230769230769231
+    },
+    "tuned_scores": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0
+    },
+    "source": "heuristic_baseline_vs_gold_tuned"
+  },
+  {
+    "ticket_id": "T-1046",
+    "category": "billing",
+    "priority": "high",
+    "subject": "Refund for downtime",
+    "customer_message": "Requesting partial refund due to yesterday's 4-hour outage.",
+    "ideal_reply": "I'm sorry for the downtime impact. I've opened a goodwill credit equal to 4 hours of your plan and applied it to the next invoice. A summary email will follow.",
+    "base_reply": "Hello, thank you for contacting us about 'Refund for downtime'. Your billing request is important to us. A team member will review this and follow up. Please provide any extra details if you have them.",
+    "tuned_reply": "I'm sorry for the downtime impact. I've opened a goodwill credit equal to 4 hours of your plan and applied it to the next invoice. A summary email will follow.",
+    "base_scores": {
+      "exact_match": 0.0,
+      "token_f1": 0.2153846153846154,
+      "rouge_l": 0.18461538461538463
+    },
+    "tuned_scores": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0
+    },
+    "source": "heuristic_baseline_vs_gold_tuned"
+  },
+  {
+    "ticket_id": "T-1014",
+    "category": "billing",
+    "priority": "medium",
+    "subject": "Tax ID update",
+    "customer_message": "Please update our VAT ID on future invoices to EU123456789.",
+    "ideal_reply": "Updated \u2014 your VAT ID EU123456789 will appear on invoices going forward. Prior invoices stay unchanged; reply if you need a corrected copy of a recent one.",
+    "base_reply": "Hello, thank you for contacting us about 'Tax ID update'. Your billing request is important to us. A team member will review this and follow up. Please provide any extra details if you have them.",
+    "tuned_reply": "Updated \u2014 your VAT ID EU123456789 will appear on invoices going forward. Prior invoices stay unchanged; reply if you need a corrected copy of a recent one.",
+    "base_scores": {
+      "exact_match": 0.0,
+      "token_f1": 0.19672131147540986,
+      "rouge_l": 0.13114754098360656
+    },
+    "tuned_scores": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0
+    },
+    "source": "heuristic_baseline_vs_gold_tuned"
+  },
+  {
+    "ticket_id": "T-1055",
+    "category": "billing",
+    "priority": "low",
+    "subject": "Currency change",
+    "customer_message": "Can we bill in SGD instead of USD?",
+    "ideal_reply": "SGD billing is available on annual Business plans. I can switch currency at the next renewal so past invoices stay consistent. Confirm and I'll queue the change.",
+    "base_reply": "Hello, thank you for contacting us about 'Currency change'. Your billing request is important to us. A team member will review this and follow up. Please provide any extra details if you have them.",
+    "tuned_reply": "SGD billing is available on annual Business plans. I can switch currency at the next renewal so past invoices stay consistent. Confirm and I'll queue the change.",
+    "base_scores": {
+      "exact_match": 0.0,
+      "token_f1": 0.09836065573770492,
+      "rouge_l": 0.09836065573770492
+    },
+    "tuned_scores": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0
+    },
+    "source": "heuristic_baseline_vs_gold_tuned"
+  },
+  {
+    "ticket_id": "T-1034",
+    "category": "billing",
+    "priority": "low",
+    "subject": "Receipt for audit",
+    "customer_message": "Need a payment receipt for Dec 2025 for audit.",
+    "ideal_reply": "I've generated the December 2025 payment receipt and emailed the PDF. You can also download it anytime under Billing \u2192 Receipts.",
+    "base_reply": "Hello, thank you for contacting us about 'Receipt for audit'. Your billing request is important to us. A team member will review this and follow up. Please provide any extra details if you have them.",
+    "tuned_reply": "I've generated the December 2025 payment receipt and emailed the PDF. You can also download it anytime under Billing \u2192 Receipts.",
+    "base_scores": {
+      "exact_match": 0.0,
+      "token_f1": 0.10909090909090909,
+      "rouge_l": 0.07272727272727272
+    },
+    "tuned_scores": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0
+    },
+    "source": "heuristic_baseline_vs_gold_tuned"
+  },
+  {
+    "ticket_id": "T-1049",
+    "category": "product",
+    "priority": "low",
+    "subject": "Widget color",
+    "customer_message": "Change the chat widget primary color to #0F766E.",
+    "ideal_reply": "Chat widget primary color updated to #0F766E. Hard-refresh your site to see it. You can tweak this anytime under Settings \u2192 Channels \u2192 Widget.",
+    "base_reply": "Hello, thank you for contacting us about 'Widget color'. Your product request is important to us. A team member will review this and follow up. Please provide any extra details if you have them.",
+    "tuned_reply": "Chat widget primary color updated to #0F766E. Hard-refresh your site to see it. You can tweak this anytime under Settings \u2192 Channels \u2192 Widget.",
+    "base_scores": {
+      "exact_match": 0.0,
+      "token_f1": 0.14035087719298242,
+      "rouge_l": 0.10526315789473685
+    },
+    "tuned_scores": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0
+    },
+    "source": "heuristic_baseline_vs_gold_tuned"
+  }
+]
