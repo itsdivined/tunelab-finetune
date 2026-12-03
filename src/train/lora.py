@@ -133,14 +133,29 @@ def run_training(
         output_dir = ROOT / "adapters" / "lora-support-smoke"
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    # transformers>=5 removed warmup_ratio; convert ratio -> steps for compatibility
+    per_device_train_batch_size = int(tcfg.get("per_device_train_batch_size", 1))
+    gradient_accumulation_steps = int(tcfg.get("gradient_accumulation_steps", 1))
+    max_steps = int(tcfg.get("max_steps", -1))
+    num_train_epochs = float(tcfg.get("num_train_epochs", 1))
+    steps_per_epoch = max(
+        1,
+        len(train_ds) // max(1, per_device_train_batch_size * gradient_accumulation_steps),
+    )
+    planned_steps = max_steps if max_steps > 0 else int(num_train_epochs * steps_per_epoch)
+    if "warmup_steps" in tcfg:
+        warmup_steps = int(tcfg["warmup_steps"])
+    else:
+        warmup_steps = max(0, int(planned_steps * float(tcfg.get("warmup_ratio", 0.03))))
+
     args = TrainingArguments(
         output_dir=str(output_dir),
-        num_train_epochs=float(tcfg.get("num_train_epochs", 1)),
-        per_device_train_batch_size=int(tcfg.get("per_device_train_batch_size", 1)),
+        num_train_epochs=num_train_epochs,
+        per_device_train_batch_size=per_device_train_batch_size,
         per_device_eval_batch_size=int(tcfg.get("per_device_eval_batch_size", 1)),
-        gradient_accumulation_steps=int(tcfg.get("gradient_accumulation_steps", 1)),
+        gradient_accumulation_steps=gradient_accumulation_steps,
         learning_rate=float(tcfg.get("learning_rate", 2e-4)),
-        warmup_ratio=float(tcfg.get("warmup_ratio", 0.03)),
+        warmup_steps=warmup_steps,
         weight_decay=float(tcfg.get("weight_decay", 0.01)),
         logging_steps=int(tcfg.get("logging_steps", 5)),
         eval_strategy=tcfg.get("eval_strategy", "no"),
@@ -149,7 +164,7 @@ def run_training(
         save_total_limit=int(tcfg.get("save_total_limit", 2)),
         fp16=bool(tcfg.get("fp16", False)),
         bf16=bool(tcfg.get("bf16", False)),
-        max_steps=int(tcfg.get("max_steps", -1)),
+        max_steps=max_steps,
         report_to=tcfg.get("report_to", "none"),
         seed=int(tcfg.get("seed", 42)),
         remove_unused_columns=False,
